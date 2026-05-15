@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>글로벌 자산 & 한국 가상자산 시장 분석 리포트 2000–2025</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;900&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+:root {
+  --gold:#F5C842;--gold-light:#FFE57A;--gold-dark:#C9A227;
+  --blue:#3B82F6;--blue-light:#60A5FA;--blue-dark:#1D4ED8;
+  --green:#10B981;--red:#EF4444;--purple:#8B5CF6;--orange:#F97316;
+  --bg-dark:#07090F;--bg-card:#0F1623;--bg-card2:#162032;--bg-card3:#1C2B3A;
+  --border:#1A2D42;--border2:#243D54;
+  --text-primary:#F0F4FF;--text-secondary:#8DA4BF;--text-muted:#3D5166;
+  --btc:#F7931A;--eth:#627EEA;--nasdaq:#3B82F6;--xrp:#346AA9;
+  --sol:#9945FF;--bnb:#F0B90B;--ada:#0033AD;--doge:#C2A633;
+  --dot:#E6007A;--avax:#E84142;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg-dark);color:var(--text-primary);font-family:'Noto Sans KR','Inter',sans-serif;line-height:1.6;overflow-x:hidden}
+
+/* ── HEADER ── */
+header{
+  position:relative;background:linear-gradient(135deg,#07090F 0%,#0C1628 40%,#0A1F38 70%,#07090F 100%);
+  border-bottom:1px solid var(--border);padding:70px 20px 60px;text-align:center;overflow:hidden;
+}
+header::before{
+  content:'';position:absolute;top:-100px;left:50%;transform:translateX(-50%);
+  width:900px;height:500px;
+  background:radial-gradient(ellipse,rgba(245,200,66,0.07) 0%,transparent 65%);pointer-events:none;
+}
+header::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),var(--blue),transparent);
+}
+.hdr-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(245,200,66,0.1);border:1px solid rgba(245,200,66,0.3);
+  border-radius:20px;padding:6px 20px;font-size:11px;font-weight:700;
+  color:var(--gold);letter-spacing:.12em;text-transform:uppercase;margin-bottom:28px;
+}
+header h1{
+  font-size:clamp(26px,5vw,54px);font-weight:900;
+  background:linear-gradient(135deg,var(--gold-light) 0%,var(--gold) 50%,var(--gold-dark) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  line-height:1.2;margin-bottom:18px;
+}
+.hdr-sub{font-size:clamp(13px,2vw,17px);color:var(--text-secondary);max-width:720px;margin:0 auto 32px}
+.hdr-meta{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;font-size:12px;color:var(--text-muted)}
+.hdr-meta span{display:flex;align-items:center;gap:6px}
+.hdr-meta i{color:var(--gold)}
+
+/* ── NAV ── */
+nav{
+  position:sticky;top:0;z-index:200;
+  background:rgba(7,9,15,0.96);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);padding:0 20px;
+}
+.nav-inner{
+  max-width:1500px;margin:0 auto;display:flex;align-items:center;gap:2px;
+  overflow-x:auto;scrollbar-width:none;
+}
+.nav-inner::-webkit-scrollbar{display:none}
+.nav-link{
+  display:flex;align-items:center;gap:6px;padding:13px 15px;
+  font-size:12px;font-weight:600;color:var(--text-secondary);
+  text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent;
+  transition:color .2s,border-color .2s;
+}
+.nav-link:hover,.nav-link.active{color:var(--gold);border-bottom-color:var(--gold)}
+.nav-link i{font-size:11px}
+
+/* ── CONTAINER ── */
+.container{max-width:1500px;margin:0 auto;padding:0 20px}
+section{padding:64px 20px}
+section:nth-child(even){background:rgba(15,22,35,0.5)}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);max-width:1500px;margin:0 auto}
+
+/* ── SECTION HEADER ── */
+.sec-hdr{text-align:center;margin-bottom:52px}
+.sec-label{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.sec-title{font-size:clamp(20px,3.5vw,34px);font-weight:800;color:var(--text-primary);margin-bottom:10px}
+.sec-desc{font-size:14px;color:var(--text-secondary);max-width:640px;margin:0 auto}
+
+/* ── STAT CARDS ── */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;max-width:1500px;margin:0 auto}
+.stat-card{
+  background:var(--bg-card);border:1px solid var(--border);border-radius:16px;
+  padding:26px 22px;position:relative;overflow:hidden;
+  transition:transform .3s,box-shadow .3s;
+}
+.stat-card:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,.5)}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.sc-btc::before{background:linear-gradient(90deg,var(--btc),transparent)}
+.sc-eth::before{background:linear-gradient(90deg,var(--eth),transparent)}
+.sc-nasdaq::before{background:linear-gradient(90deg,var(--nasdaq),transparent)}
+.sc-gold::before{background:linear-gradient(90deg,var(--gold),transparent)}
+.sc-xrp::before{background:linear-gradient(90deg,var(--xrp),transparent)}
+.sc-kr::before{background:linear-gradient(90deg,var(--green),transparent)}
+.stat-icon{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:19px;margin-bottom:14px}
+.sc-btc .stat-icon{background:rgba(247,147,26,.15);color:var(--btc)}
+.sc-eth .stat-icon{background:rgba(98,126,234,.15);color:var(--eth)}
+.sc-nasdaq .stat-icon{background:rgba(59,130,246,.15);color:var(--blue-light)}
+.sc-gold .stat-icon{background:rgba(245,200,66,.15);color:var(--gold)}
+.sc-xrp .stat-icon{background:rgba(52,106,169,.15);color:var(--xrp)}
+.sc-kr .stat-icon{background:rgba(16,185,129,.15);color:var(--green)}
+.stat-lbl{font-size:11px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:7px}
+.stat-val{font-size:26px;font-weight:800;font-family:'JetBrains Mono',monospace;margin-bottom:5px}
+.sc-btc .stat-val{color:var(--btc)}
+.sc-eth .stat-val{color:var(--eth)}
+.sc-nasdaq .stat-val{color:var(--nasdaq)}
+.sc-gold .stat-val{color:var(--gold)}
+.sc-xrp .stat-val{color:var(--xrp)}
+.sc-kr .stat-val{color:var(--green)}
+.stat-sub{font-size:12px;color:var(--text-secondary)}
+.stat-chg{font-size:12px;font-weight:700;margin-top:7px}
+.up{color:var(--green)}.down{color:var(--red)}
+
+/* ── CHART CARD ── */
+.chart-card{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:24px}
+.chart-hdr{
+  padding:22px 26px 18px;border-bottom:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;
+}
+.chart-title{font-size:16px;font-weight:700;color:var(--text-primary);margin-bottom:3px}
+.chart-desc{font-size:12px;color:var(--text-secondary)}
+.chart-legend{display:flex;gap:14px;flex-wrap:wrap}
+.leg-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--text-secondary)}
+.leg-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.chart-body{padding:18px 14px}
+.chart-wrap{width:100%}
+
+/* ── GRIDS ── */
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(540px,1fr));gap:22px;max-width:1500px;margin:0 auto}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:22px;max-width:1500px;margin:0 auto}
+
+/* ── TIMELINE HORIZONTAL ── */
+.timeline-wrap{overflow-x:auto;padding-bottom:12px;scrollbar-width:thin;scrollbar-color:var(--border2) transparent}
+.timeline-wrap::-webkit-scrollbar{height:4px}
+.timeline-wrap::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+.timeline-h{
+  display:flex;align-items:flex-start;
+  min-width:2400px;position:relative;padding:20px 40px 40px;
+}
+.timeline-h::before{
+  content:'';position:absolute;top:60px;left:40px;right:40px;height:3px;
+  background:linear-gradient(90deg,var(--btc),var(--eth),var(--nasdaq),var(--gold),var(--xrp),var(--sol));
+  border-radius:2px;
+}
+.tl-item{
+  flex:0 0 auto;width:160px;position:relative;
+  display:flex;flex-direction:column;align-items:center;
+}
+.tl-item:nth-child(odd) .tl-card{margin-top:80px}
+.tl-item:nth-child(even) .tl-card{margin-bottom:80px;order:-1}
+.tl-dot{
+  width:16px;height:16px;border-radius:50%;border:3px solid var(--bg-dark);
+  position:absolute;top:52px;z-index:2;flex-shrink:0;
+}
+.tl-card{
+  background:var(--bg-card2);border:1px solid var(--border);border-radius:10px;
+  padding:12px 14px;width:150px;transition:transform .3s,box-shadow .3s;
+}
+.tl-card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.4)}
+.tl-year{font-size:10px;font-weight:800;font-family:'JetBrains Mono',monospace;letter-spacing:.1em;margin-bottom:4px}
+.tl-ttl{font-size:11px;font-weight:700;color:var(--text-primary);margin-bottom:4px;line-height:1.4}
+.tl-txt{font-size:10px;color:var(--text-secondary);line-height:1.5}
+.ev-bull .tl-year{color:var(--green)}.ev-bull .tl-dot{background:var(--green);box-shadow:0 0 8px var(--green)}.ev-bull .tl-card{border-left:3px solid var(--green)}
+.ev-bear .tl-year{color:var(--red)}.ev-bear .tl-dot{background:var(--red);box-shadow:0 0 8px var(--red)}.ev-bear .tl-card{border-left:3px solid var(--red)}
+.ev-mile .tl-year{color:var(--gold)}.ev-mile .tl-dot{background:var(--gold);box-shadow:0 0 8px var(--gold)}.ev-mile .tl-card{border-left:3px solid var(--gold)}
+.ev-neut .tl-year{color:var(--blue-light)}.ev-neut .tl-dot{background:var(--blue-light);box-shadow:0 0 8px var(--blue-light)}.ev-neut .tl-card{border-left:3px solid var(--blue-light)}
+
+/* ── KR TOP10 TABLE ── */
+.top10-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;max-width:1500px;margin:0 auto 32px}
+.top10-card{
+  background:var(--bg-card);border:1px solid var(--border);border-radius:14px;
+  padding:20px 22px;display:flex;align-items:center;gap:16px;
+  transition:transform .3s,box-shadow .3s;position:relative;overflow:hidden;
+}
+.top10-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.4)}
+.top10-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.top10-rank{
+  width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  font-size:14px;font-weight:900;font-family:'JetBrains Mono',monospace;flex-shrink:0;
+}
+.top10-info{flex:1}
+.top10-name{font-size:15px;font-weight:700;color:var(--text-primary)}
+.top10-ticker{font-size:11px;font-weight:600;margin-bottom:5px}
+.top10-val{font-size:18px;font-weight:800;font-family:'JetBrains Mono',monospace}
+.top10-sub{font-size:11px;color:var(--text-secondary)}
+.top10-chg{font-size:12px;font-weight:700;margin-top:4px}
+
+/* ── RISK TABLE ── */
+.risk-tbl{width:100%;border-collapse:collapse;font-size:13px}
+.risk-tbl th{background:var(--bg-card2);color:var(--text-secondary);font-size:10px;text-transform:uppercase;letter-spacing:.1em;padding:13px 15px;text-align:left;border-bottom:1px solid var(--border)}
+.risk-tbl td{padding:13px 15px;border-bottom:1px solid var(--border);color:var(--text-primary);vertical-align:middle}
+.risk-tbl tr:last-child td{border-bottom:none}
+.risk-tbl tr:hover td{background:rgba(255,255,255,.015)}
+.rbadge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:10px;font-weight:700}
+.r-ext{background:rgba(239,68,68,.2);color:#EF4444;border:1px solid rgba(239,68,68,.3)}
+.r-hi{background:rgba(249,115,22,.2);color:#F97316;border:1px solid rgba(249,115,22,.3)}
+.r-md{background:rgba(245,200,66,.2);color:#F5C842;border:1px solid rgba(245,200,66,.3)}
+.r-lo{background:rgba(16,185,129,.2);color:#10B981;border:1px solid rgba(16,185,129,.3)}
+
+/* ── INSIGHT CARDS ── */
+.insight-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px;max-width:1500px;margin:0 auto}
+.ins-card{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:22px;display:flex;gap:14px;transition:transform .3s,box-shadow .3s}
+.ins-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.4)}
+.ins-icon{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.ins-title{font-size:14px;font-weight:700;color:var(--text-primary);margin-bottom:7px}
+.ins-text{font-size:12px;color:var(--text-secondary);line-height:1.65}
+
+/* ── EXEC SUMMARY ── */
+.exec-box{background:linear-gradient(135deg,rgba(245,200,66,.05),rgba(59,130,246,.05));border:1px solid rgba(245,200,66,.2);border-radius:16px;padding:34px 38px;max-width:1500px;margin:0 auto 48px}
+.exec-box h3{font-size:18px;font-weight:700;color:var(--gold);margin-bottom:18px;display:flex;align-items:center;gap:9px}
+.exec-findings{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
+.exec-find{display:flex;gap:11px}
+.exec-num{width:26px;height:26px;border-radius:50%;background:rgba(245,200,66,.15);border:1px solid rgba(245,200,66,.3);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--gold);flex-shrink:0}
+.exec-ft{font-size:13px;color:var(--text-secondary);line-height:1.6}
+.exec-ft strong{color:var(--text-primary)}
+
+/* ── PERF BARS ── */
+.pbar-wrap{margin-bottom:15px}
+.pbar-lbl{display:flex;justify-content:space-between;margin-bottom:5px;font-size:12px}
+.pbar-name{font-weight:700}
+.pbar-val{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-secondary)}
+.pbar-track{height:7px;background:var(--bg-card2);border-radius:4px;overflow:hidden}
+.pbar-fill{height:100%;border-radius:4px;transition:width 1.6s cubic-bezier(.16,1,.3,1)}
+
+/* ── CITE ── */
+cite{font-size:9px;color:var(--text-muted);font-style:normal;background:rgba(255,255,255,.06);border-radius:3px;padding:1px 5px;margin-left:3px;vertical-align:super}
+
+/* ── FOOTER ── */
+footer{background:var(--bg-card);border-top:1px solid var(--border);padding:38px 20px;text-align:center}
+.footer-dis{font-size:11px;color:var(--text-muted);max-width:820px;margin:0 auto 14px;line-height:1.75}
+.footer-btm{font-size:12px;color:var(--text-muted)}
+.footer-btm strong{color:var(--gold)}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--bg-dark)}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--gold-dark)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){.grid-2{grid-template-columns:1fr}.exec-box{padding:22px 18px}.chart-hdr{flex-direction:column}}
+@media(max-width:480px){section{padding:40px 14px}.stat-val{font-size:21px}}
+</style>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<header id="top">
+  <div class="hdr-badge"><i class="fas fa-chart-line"></i> ENTERPRISE INVESTMENT RESEARCH · 2025</div>
+  <h1>글로벌 자산 & 한국 가상자산<br>시장 분석 리포트 2000–2025</h1>
+  <p class="hdr-sub">비트코인 · 이더리움 · NASDAQ · 금 25년 성과 비교<br>+ 한국 가상자산 거래량 TOP 10 심층 분석</p>
+  <div class="hdr-meta">
+    <span><i class="fas fa-calendar-alt"></i> 분석기간: 2000.01 – 2025.12</span>
+    <span><i class="fas fa-database"></i> CoinGecko · TradingView · Upbit · 금융위원회</span>
+    <span><i class="fas fa-clock"></i> 발행: 2025년 12월</span>
+    <span><i class="fas fa-globe-asia"></i> 한국어 기업용 리포트</span>
+  </div>
+</header>
+
+<!-- ═══ NAV ═══ -->
+<nav>
+  <div class="nav-inner">
+    <a href="#exec" class="nav-link"><i class="fas fa-file-alt"></i> 핵심요약</a>
+    <a href="#global" class="nav-link"><i class="fas fa-chart-line"></i> 글로벌 자산</a>
+    <a href="#annual" class="nav-link"><i class="fas fa-th"></i> 연간수익률</a>
+    <a href="#top10" class="nav-link"><i class="fas fa-won-sign"></i> 한국 TOP10</a>
+    <a href="#timeline" class="nav-link"><i class="fas fa-history"></i> 주요사건 연표</a>
+    <a href="#risk" class="nav-link"><i class="fas fa-shield-alt"></i> 리스크</a>
+    <a href="#insights" class="nav-link"><i class="fas fa-lightbulb"></i> 인사이트</a>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════
+     §1 EXECUTIVE SUMMARY
+═══════════════════════════════════════════ -->
+<section id="exec">
+  <div class="container">
+    <div class="sec-hdr">
+      <span class="sec-label">Executive Summary</span>
+      <h2 class="sec-title">핵심 발견사항</h2>
+      <p class="sec-desc">25년간 글로벌 주요 자산 및 한국 가상자산 시장의 성과를 종합 분석한 결과입니다</p>
+    </div>
+    <div class="exec-box">
+      <h3><i class="fas fa-star"></i> 주요 발견사항</h3>
+      <div class="exec-findings">
+        <div class="exec-find"><div class="exec-num">1</div><p class="exec-ft">비트코인은 2010년 <strong>$0.30 → 2025년 $126,198</strong>로 인류 역사상 최고 수익 자산으로 등극. 이론적 최대 수익률 <strong>4,200만% 이상</strong><cite>CoinGecko 2025</cite></p></div>
+        <div class="exec-find"><div class="exec-num">2</div><p class="exec-ft">한국 원화(KRW)는 <strong>글로벌 암호화폐 거래량의 30%</strong> 점유. XRP가 2025년 업비트 <strong>연간 거래량 1위</strong>($1조 이상)<cite>Upbit 2025</cite></p></div>
+        <div class="exec-find"><div class="exec-num">3</div><p class="exec-ft">금은 2000년 이후 <strong>누적 +520%</strong> 달성, 2025년 온스당 <strong>$3,300 돌파</strong>로 사상 최고가 경신<cite>World Gold Council 2025</cite></p></div>
+        <div class="exec-find"><div class="exec-num">4</div><p class="exec-ft">NASDAQ은 닷컴버블 저점 <strong>1,335 → 23,000p</strong>로 회복, AI 혁명 주도로 역대 최고치 경신 지속<cite>NASDAQ 2025</cite></p></div>
+        <div class="exec-find"><div class="exec-num">5</div><p class="exec-ft">2024년 1월 비트코인 현물 ETF 11개 동시 승인, 출시 첫 달 <strong>$40B+ 유입</strong>. BlackRock IBIT <strong>$50B</strong> 돌파<cite>SEC/BlackRock 2025</cite></p></div>
+        <div class="exec-find"><div class="exec-num">6</div><p class="exec-ft">솔라나(SOL)는 2022년 <strong>-95% 폭락</strong> 후 2025년 <strong>$200+</strong> 회복, 한국 거래량 TOP3 진입하며 차세대 블록체인 선두<cite>CoinMarketCap 2025</cite></p></div>
+      </div>
+    </div>
+
+    <!-- STAT CARDS -->
+    <div class="stats-grid">
+      <div class="stat-card sc-btc">
+        <div class="stat-icon"><i class="fab fa-bitcoin"></i></div>
+        <div class="stat-lbl">Bitcoin 최고가 (2025)</div>
+        <div class="stat-val">$126,198</div>
+        <div class="stat-sub">2010년 $0.30 대비</div>
+        <div class="stat-chg up"><i class="fas fa-arrow-up"></i> +42,066,000%</div>
+      </div>
+      <div class="stat-card sc-eth">
+        <div class="stat-icon"><i class="fab fa-ethereum"></i></div>
+        <div class="stat-lbl">Ethereum (2025)</div>
+        <div class="stat-val">$3,169</div>
+        <div class="stat-sub">2015년 $0.90 대비</div>
+        <div class="stat-chg up"><i class="fas fa-arrow-up"></i> +352,000%</div>
+      </div>
+      <div class="stat-card sc-nasdaq">
+        <div class="stat-icon"><i class="fas fa-chart-area"></i></div>
+        <div class="stat-lbl">NASDAQ (2025)</div>
+        <div class="stat-val">23,000</div>
+        <div class="stat-sub">2002년 저점 1,335 대비</div>
+        <div class="stat-chg up"><i class="fas fa-arrow-up"></i> +1,623%</div>
+      </div>
+      <div class="stat-card sc-gold">
+        <div class="stat-icon"><i class="fas fa-coins"></i></div>
+        <div class="stat-lbl">금 (Gold) 2025</div>
+        <div class="stat-val">$3,300</div>
+        <div class="stat-sub">2000년 $280 대비</div>
+        <div class="stat-chg up"><i class="fas fa-arrow-up"></i> +1,078%</div>
+      </div>
+      <div class="stat-card sc-xrp">
+        <div class="stat-icon"><i class="fas fa-exchange-alt"></i></div>
+        <div class="stat-lbl">XRP 업비트 1위</div>
+        <div class="stat-val">$1T+</div>
+        <div class="stat-sub">2025 KRW 거래량</div>
+        <div class="stat-chg up"><i class="fas fa-arrow-up"></i> 연간 거래량 1위</div>
+      </div>
+      <div class="stat-card sc-kr">
+        <div class="stat-icon"><i class="fas fa-won-sign"></i></div>
+        <div class="stat-lbl">한국 시장 시총</div>
+        <div class="stat-val">87.2조</div>
+        <div class="stat-sub">≈ $58.4 Billion USD</div>
+        <div class="stat-chg up"><i class="fas fa-arrow-up"></i> 글로벌 점유 30%</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════
+     §2 GLOBAL ASSET CHARTS
+═══════════════════════════════════════════ -->
+<section id="global">
+  <div class="container">
+    <div class="sec-hdr">
+      <span class="sec-label">Global Asset Performance</span>
+      <h2 class="sec-title">글로벌 자산 가격 추이 비교 (2000–2025)</h2>
+      <p class="sec-desc">BTC · ETH · NASDAQ · 금의 25년 가격 변화를 로그 스케일 꺾은선 + 누적 막대 차트로 분석</p>
+    </div>
+
+    <!-- 메인 꺾은선 차트 -->
+    <div class="chart-card">
+      <div class="chart-hdr">
+        <div>
+          <div class="chart-title">📈 글로벌 자산 가격 비교 — 꺾은선 그래프 (로그 스케일)</div>
+          <div class="chart-desc">로그 스케일 적용 · 데이터: CoinGecko, TradingView, World Gold Council</div>
+        </div>
+        <div class="chart-legend">
+          <div class="leg-item"><div class="leg-dot" style="background:#F7931A"></div> Bitcoin</div>
+          <div class="leg-item"><div class="leg-dot" style="background:#627EEA"></div> Ethereum</div>
+          <div class="leg-item"><div class="leg-dot" style="background:#3B82F6"></div> NASDAQ</div>
+          <div class="leg-item"><div class="leg-dot" style="background:#F5C842"></div> Gold (USD/oz)</div>
+        </div>
+      </div>
+      <div class="chart-body">
+        <div class="chart-wrap" style="height:560px" id="cLineMain"></div>
+      </div>
+    </div>
+
+    <!-- 누적 막대 + 퍼포먼스 바 -->
+    <div class="grid-2">
+      <div class="chart-card">
+        <div class="chart-hdr">
+          <div>
+            <div class="chart-title">📊 자산별 누적 수익률 막대 차트 (2015 기준)</div>
+            <div class="chart-desc">이더리움 출시 기준 동일 시점 투자 비교</div>
+          </div>
+        </div>
+        <div class="chart-body">
+          <div class="chart-wrap" style="height:320px" id="cBarCumul"></div>
+        </div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-hdr">
+          <div>
+            <div class="chart-title">📉 최대 하락폭 비교 (Max Drawdown)</div>
+            <div class="chart-desc">역대 고점 대비 최대 낙폭 — 위험 인식 지표</div>
+          </div>
+        </div>
+        <div class="chart-body">
+          <div class="chart-wrap" style="height:320px" id="cDrawdown"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 퍼포먼스 바 시각화 -->
+    <div class="chart-card">
+      <div class="chart-hdr">
+        <div>
+          <div class="chart-title">🏆 자산별 성과 지표 요약</div>
+          <div class="chart-desc">로그 기준 상대적 수익률 시각화 (2015–2025)</div>
+        </div>
+      </div>
+      <div class="chart-body" style="padding:26px 30px">
+        <div class="pbar-wrap">
+          <div class="pbar-lbl">
+            <span class="pbar-name" style="color:#F7931A"><i class="fab fa-bitcoin"></i> Bitcoin (BTC)</span>
+            <span class="pbar-val">$430 → $92,119 | +21,332%</span>
+          </div>
+          <div class="pbar-track"><div class="pbar-fill" id="pb-btc" style="width:0%;background:linear-gradient(90deg,#F7931A,#FFB347)"></div></div>
+        </div>
+        <div class="pbar-wrap">
+          <div class="pbar-lbl">
+            <span class="pbar-name" style="color:#627EEA"><i class="fab fa-ethereum"></i> Ethereum (ETH)</span>
+            <span class="pbar-val">$0.90 → $3,169 | +352,000%</span>
+          </div>
+          <div class="pbar-track"><div class="pbar-fill" id="pb-eth" style="width:0%;background:linear-gradient(90deg,#627EEA,#A78BFA)"></div></div>
+        </div>
+        <div class="pbar-wrap">
+          <div class="pbar-lbl">
+            <span class="pbar-name" style="color:#3B82F6"><i class="fas fa-chart-area"></i> NASDAQ</span>
+            <span class="pbar-val">5,007 → 23,000 | +359%</span>
+          </div>
+          <div class="pbar-track"><div class="pbar-fill" id="pb-nasdaq" style="width:0%;background:linear-gradient(90deg,#3B82F6,#60A5FA)"></div></div>
+        </div>
+        <div class="pbar-wrap">
+          <div class="pbar-lbl">
+            <span class="pbar-name" style="color:#F5C842"><i class="fas fa-coins"></i> Gold (금)</span>
+            <span class="pbar-val">$1,060 → $3,300 | +211%</span>
+          </div>
+          <div class="pbar-track"><div class="pbar-fill" id="pb-gold" style="width:0%;background:linear-gradient(90deg,#F5C842,#FFE57A)"></div></div>
+        </div>
+        <div class="pbar-wrap">
+          <div class="pbar-lbl">
+            <span class="pbar-name" style="color:#346AA9"><i class="fas fa-exchange-alt"></i> XRP</span>
+            <span class="pbar-val">$0.006 → $2.30 | +38,233%</span>
+          </div>
+          <div class="pbar-track"><div class="pbar-fill" id="pb-xrp" style="width:0%;background:linear-gradient(90deg,#346AA9,#5B8FD9)"></div></div>
+        </div>
+        <div class="pbar-wrap">
+          <div class="pbar-lbl">
+            <span class="pbar-name" style="color:#9945FF"><i class="fas fa-bolt"></i> Solana (SOL)</span>
+            <span class="pbar-val">$0.95 → $210 | +22,005%</span>
+          </div>
+          <div class="pbar-track"><div class="pbar-fill" id="pb-sol" style="width:0%;background:linear-gradient(90deg,#9945FF,#C084FC)"></div></div>
+        </div>
+        <p style="font-size:10px;color:var(--text-muted);margin-top:14px"><i class="fas fa-info-circle"></i> 바 길이는 로그 스케일 상대값 기준</p>
+      </div>
+    </div>
+
+    <!-- 반감기 차트 -->
+    <div class="chart-card">
+      <div class="chart-hdr">
+        <div>
+          <div class="chart-title">⚡ 비트코인 반감기 사이클 분석 (2012–2025)</div>
+          <div class="chart-desc">반감기 이벤트와 BTC 가격 사이클 상관관계</div>
+        </div>
+        <div class="chart-legend">
+          <div class="leg-item"><div class="leg-dot" style="background:#F7931A"></div> BTC 가격</div>
+          <div class="leg-item"><div class="leg-dot" style="background:rgba(245,200,66,.6);border-radius:2px;width:16px;height:9px"></div> 반감기 구간</div>
+        </div>
+      </div>
+      <div class="chart-body">
+        <div class="chart-wrap" style="height:360px" id="cHalving"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════
+     §3 ANNUAL RETURNS HEATMAP
+═══════════════════════════════════════════ -->
+<section id="annual">
+  <div class="container">
+    <div class="sec-hdr">
+      <span class="sec-label">Annual Returns Analysis</span>
+      <h2 class="sec-title">연간 수익률 히트맵 (2010–2025)</h2>
+      <p class="sec-desc">각 자산의 연도별 수익률을 컬러로 시각화 — 초록=상승, 빨강=하락</p>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-hdr">
+        <div>
+          <div class="chart-title">📊 BTC · ETH · NASDAQ · Gold 연간 수익률 히트맵</div>
+          <div class="chart-desc">각 셀의 색상과 수치가 해당 연도 수익률을 나타냅니다</div>
+        </div>
+      </div>
+      <div class="chart-body">
+        <div class="chart-wrap" style="height:420px" id="cHeatmap"></div>
+      </div>
+    </div>
+
+    <!-- 트리맵 -->
+    <div class="grid-2">
+      <div class="chart-card">
+        <div class="chart-hdr">
+          <div>
+            <div class="chart-title">🗺️ 2025 글로벌 암호화폐 시가총액 트리맵</div>
+            <div class="chart-desc">시총 비중 시각화 · 출처: CoinMarketCap 2025</div>
+          </div>
+        </div>
+        <div class="chart-body">
+          <div class="chart-wrap" style="height:440px" id="cTreemap"></div>
+        </div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-hdr">
+          <div>
+            <div class="chart-title">🇰🇷 한국 거래소 시장점유율 도넛 차트 (2025)</div>
+            <div class="chart-desc">원화 기준 국내 거래소 거래량 분포</div>
+          </div>
+        </div>
+        <div class="chart-body">
+          <div class="chart-wrap" style="height:440px" id="cKoreaPie"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════
+     §4 KOREA TOP 10
+═══════════════════════════════════════════ -->
+<section id="top10">
+  <div class="container">
+    <div class="sec-hdr">
+      <span class="sec-label">Korean Crypto Market — TOP 10</span>
+      <h2 class="sec-title">🇰🇷 한국 가상자산 거래량 TOP 10 (2025)</h2>
+      <p class="sec-desc">2025년 업비트 기준 원화 거래량 상위 10개 코인 — 각 코인별 고유 컬러 적용</p>
+    </div>
+
+    <div class="top10-grid">
+      <!-- XRP -->
+      <div class="top10-card" style="border-color:rgba(52,106,169,.4)">
+        <div style="content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#346AA9,transparent)"></div>
+        <div class="top10-rank" style="background:rgba(52,106,169,.2);color:#346AA9">#1</div>
+        <div class="top10-info">
+          <div class="top10-name">XRP <span class="top10-ticker" style="color:#346AA9">리플</span></div>
+          <div class="top10-val" style="color:#346AA9">$2.30</div>
+          <div class="top10-sub">2025 업비트 거래량 1위 · $1T+</div>
+          <div class="top10-chg up">▲ +421% (2024 대비)</div>
+        </div>
+      </div>
+      <!-- BTC -->
+      <div class="top10-card" style="border-color:rgba(247,147,26,.4)">
+        <div class="top10-rank" style="background:rgba(247,147,26,.2);color:#F7931A">#2</div>
+        <div class="top10-info">
+          <div class="top10-name">Bitcoin <span class="top10-ticker" style="color:#F7931A">BTC</span></div>
+          <div class="top10-val" style="color:#F7931A">$92,119</div>
+          <div class="top10-sub">글로벌 시총 1위 · $1.7T</div>
+          <div class="top10-chg up">▲ +126% (2024 대비)</div>
+        </div>
+      </div>
+      <!-- ETH -->
+      <div class="top10-card" style="border-color:rgba(98,126,234,.4)">
+        <div class="top10-rank" style="background:rgba(98,126,234,.2);color:#627EEA">#3</div>
+        <div class="top10-info">
+          <div class="top10-name">Ethereum <span class="top10-ticker" style="color:#627EEA">ETH</span></div>
+          <div class="top10-val" style="color:#627EEA">$3,169</div>
+          <div class="top10-sub">스마트 컨트랙트 선두</div>
+          <div class="top10-chg up">▲ +56% (2024 대비)</div>
+        </div>
+      </div>
+      <!-- SOL -->
+      <div class="top10-card" style="border-color:rgba(153,69,255,.4)">
+        <div class="top10-rank" style="background:rgba(153,69,255,.2);color:#9945FF">#4</div>
+        <div class="top10-info">
+          <div class="top10-name">Solana <span class="top10-ticker" style="color:#9945FF">SOL</span></div>
+          <div class="top10-val" style="color:#9945FF">$210</div>
+          <div class="top10-sub">고속 블록체인 · DeFi 선두</div>
+          <div class="top10-chg up">▲ +89% (2024 대비)</div>
+        </div>
+      </div>
+      <!-- DOGE -->
+      <div class="top10-card" style="border-color:rgba(194,166,51,.4)">
+        <div class="top10-rank" style="background:rgba(194,166,51,.2);color:#C2A633">#5</div>
+        <div class="top10-info">
+          <div class="top10-name">Dogecoin <span class="top10-ticker" style="color:#C2A633">DOGE</span></div>
+          <div class="top10-val" style="color:#C2A633">$0.38</div>
+          <div class="top10-sub">밈코인 대장 · 머스크 효과</div>
+          <div class="top10-chg up">▲ +215% (2024 대비)</div>
+        </div>
+      </div>
+      <!-- ADA -->
+      <div class="top10-card" style="border-color:rgba(0,51,173,.5)">
+        <div class="top10-rank" style="background:rgba(0,51,173,.2);color:#4D80FF">#6</div>
+        <div class="top10-info">
+          <div class="top10-name">Cardano <span class="top10-ticker" style="color:#4D80FF">ADA</span></div>
+          <div class="top10-val" style="color:#4D80FF">$0.72</div>
+          <div class="top10-sub">학술 기반 PoS 블록체인</div>
+          <div class="top10-chg up">▲ +68% (2024 대비)</div>
+        </div>
+      </div>
+      <!-- AVAX -->
+      <div class="top10-card" style="border-color:rgba(232,65,66,.4)">
+        <div class="top10-rank" style="background:rgba(232,65,66,.2);color:#E84142">#7</div>
+        <div class="top10-info">
+          <div class="top10-name">Avalanche <span class="top10-ticker" style="color:#E84142">AVAX</span></div>
+          <div class="top10-val" style="color:#E84142">$42</div>
+          <div class="top10-sub">서브넷 기술 · 고속 처리</div>
+          <div class="top10-chg up">▲ +44% (2024 대비)</div>
+        </div>
+      </div>
+      <!-- DOT -->
+      <div class="top10-card" style="border-color:rgba(230,0,122,.4)">
+        <div class="top10-rank" style="background:rgba(230,0,122,.2);color:#E6007A">#8</div>
+        <div class="top10-info">
+          <div class="top10-name">Polkadot <span class="top10-ticker" style="color:#E6007A">DOT</span></div>
+          <div class="top10-val" style="color:#E6007A">$9.80</div>
+          <div class="top10-sub">크로스체인 인터오퍼러빌리티</div>
+          <div class="top10-chg up">▲ +38% (2024 대비)</div>
+        </div>
+      </div>
+      <!-- BNB -->
+      <div class="top10-card" style="border-color:rgba(240,185,11,.4)">
+        <div class="top10-rank" style="background:rgba(240,185,11,.2);color:#F0B90B">#9</div>
+        <div class="top10-info">
+          <div class="top10-name">BNB <span class="top10-ticker" style="color:#F0B90B">BNB</span></div>
+          <div class="top10-val" style="color:#F0B90B">$680</div>
+          <div class="top10-sub">바이낸스 생태계 토큰</div>
+          <div class="top10-chg up">▲ +52% (2024 대비)</div>
+        </div>
+      </div>
+      <!-- LINK -->
+      <div class="top10-card" style="border-color:rgba(42,90,218,.4)">
+        <div class="top10-rank" style="background:rgba(42,90,218,.2);color:#2A5ADA">#10</div>
+        <div class="top10-info">
+          <div class="top10-name">Chainlink <span class="top10-ticker" style="color:#2A5ADA">LINK</span></div>
+          <div class="top10-val" style="color:#2A5ADA">$22</div>
+          <div class="top10-sub">오라클 네트워크 선두주자</div>
+          <div class="top10-chg up">▲ +31% (2024 대비)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 한국 TOP10 누적 막대 차트 -->
+    <div class="chart-card">
+      <div class="chart-hdr">
+        <div>
+          <div class="chart-title">📊 한국 TOP10 코인 업비트 거래량 누적 막대 차트 (2021–2025)</div>
+          <div class="chart-desc">연도별 TOP10 코인 원화 거래량 비중 변화 추이</div>
+        </div>
+      </div>
+      <div class="chart-body">
+        <div class="chart-wrap" style="height:420px" id="cKrTop10Stack"></div>
+      </div>
+    </div>
+
+    <!-- 김치 프리미엄 + 한국 거래소 점유율 -->
+    <div class="grid-2">
+      <div class="chart-card">
+        <div class="chart-hdr">
+          <div>
+            <div class="chart-title">📈 김치 프리미엄 히스토리 (2017–2025)</div>
+            <div class="chart-desc">한국 vs 해외 BTC 가격 차이(%)</div>
+          </div>
+        </div>
+        <div class="chart-body">
+          <div class="chart-wrap" style="height:320px" id="cKimchi"></div>
+        </div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-hdr">
+          <div>
+            <div class="chart-title">📊 한국 거래소 점유율 추이 (2018–2025)</div>
+            <div class="chart-desc">업비트·빗썸·코인원·코빗 연도별 누적 점유율</div>
+          </div>
+        </div>
+        <div class="chart-body">
+          <div class="chart-wrap" style="height:320px" id="cKrExch"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 레이더 차트 -->
+    <div class="chart-card">
+      <div class="chart-hdr">
+        <div>
+          <div class="chart-title">🎯 자산별 위험-수익 레이더 차트</div>
+          <div class="chart-desc">수익 잠재력·유동성·규제 안정성·낮은 변동성·성장성 5개 지표 종합</div>
+        </div>
+      </div>
+      <div class="chart-body">
+        <div class="chart-wrap" style="height:440px" id="cRadar"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════
+     §5 TIMELINE — 좌→우 수평 연표
+═══════════════════════════════════════════ -->
+<section id="timeline">
+  <div class="container">
+    <div class="sec-hdr">
+      <span class="sec-label">Historical Events Timeline</span>
+      <h2 class="sec-title">암호화폐 역사 주요사건 연표 (2009–2025)</h2>
+      <p class="sec-desc">좌에서 우로 시간 순 나열 — 초록=상승/호재, 빨강=하락/악재, 금색=이정표, 파랑=중립</p>
+    </div>
+    <div class="timeline-wrap">
+      <div class="timeline-h">
+
+        <div class="tl-item ev-mile">
+          <div class="tl-dot" style="top:52px"></div>
+          <div class="tl-card">
+            <div class="tl-year">2009.01</div>
+            <div class="tl-ttl">🌐 비트코인 제네시스 블록</div>
+            <div class="tl-txt">사토시 나카모토 첫 블록 채굴. 1BTC=$0</div>
+          </div>
+        </div>
+
+        <div class="tl-item ev-mile">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <div class="tl-year">2010.05</div>
+            <div class="tl-ttl">🍕 Bitcoin Pizza Day</div>
+            <div class="tl-txt">피자 2판=10,000 BTC. 2025년 가치 약 9,200억원</div>
+          </div>
+        </div>
+
+        <div class="tl-item ev-bear">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <div class="tl-year">2011.06</div>
+            <div class="tl-ttl">📉 첫 번째 버블 붕괴</div>
+            <div class="tl-txt">BTC $30→$4 (-87%). Mt.Gox 해킹</div>
+          </div>
+        </div>
+
+        <div class="tl-item ev-bull">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <div class="tl-year">2013.11</div>
+            <div class="tl-ttl">🚀 BTC $1,000 돌파</div>
+            <div class="tl-txt">첫 $1,000 돌파. 중국 투자자 급증</div>
+          </div>
+        </div>
+
+        <div class="tl-item ev-bear">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <div class="tl-year">2014.02</div>
+            <div class="tl-ttl">💥 Mt.Gox 파산</div>
+            <div class="tl-txt">650,000 BTC 분실. BTC -80% 폭락</div>
+          </div>
+        </div>
+
+        <div class="tl-item ev-mile">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <div class="tl-year">2015.07</div>
+            <div class="tl-ttl">💎 이더리움 출시</div>
+            <div class="tl-txt">ETH $0.90 런칭. 스마트 컨트랙트 혁명</div>
+          </div>
+        </div>
+
+        <div class="tl-item ev-bear">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <div class="tl-year">2016.06</div>
+            <div class="tl-ttl">⚔️ DAO 해킹</div>
+            <div class="tl-txt">360만 ETH 해킹. ETH/ETC 분리</div>
+          </div>
+        </div>
+
+        <div class="tl-item ev-bull">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <div class="tl-year">2017.12</div>
+            <div class="tl-ttl">🌙 BTC $20,000 · ICO 붐</div>
+            <div class="tl-txt">BTC +1,992%. 김치 프리미엄 40%</div>
+          </div>
+        </div>
+
+        <div class="tl-item ev-bear">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <div class="tl-year">2018</div>
+            <div class="tl-ttl">❄️ 크립토 윈터</div>
+            <div class="tl-txt">BTC -83%, ETH -94%. 시총 85% 증발</div>
+          </div>
+        </div>
+
+        <div class="tl-item ev-bull">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <div class="tl-year">2020.08</div>
+            <div class="tl-ttl">🌱 DeFi 여름</div>
+            <div class="tl-txt">Uniswap·AAVE 폭발. COVID 회복 랠리</div>
+          </div>
+        </div>
+
+        <div class="tl-item ev-bull">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <div class="tl-year">2021.11</div>
+            <div class="tl-ttl">🏆 BTC $67,549 ATH</div>
+            <div class="tl-txt">NFT 붐 $25B. 엘살바도르 법정화폐</div>
+          </div>
+        </div>
+
+        <div class="tl-item ev-bear">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <div class="tl-year">2022</div>
+            <div class="tl-ttl">💀 Terra/Luna + FTX 붕괴</div>
+            <div class="tl-txt">$40B 증발. FTX $32B 파산. BTC -75%</div>
+          </div>
+        </div>
+
+        <div class="tl-item ev-bull">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <div class="tl-year">2023</div>
+            <div class="tl-ttl">🔄 시장 회복</div>
+            <div class="tl-txt">BTC +147%, ETH +86%. 기관 진입 재개</div>
+          </div>
+        </div>
+
+        <div class="tl-item ev-mile">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <div class="tl-year">2024.01</div>
+            <div class="tl-ttl">🏛️ 비트코인 현물 ETF 승인</div>
+            <div class="tl-txt">SEC 11개 동시 승인. 첫 달 $40B+ 유입</div>
+          </div>
+        </div>
+
+        <div class="tl-item ev-mile">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <div class="tl-year">2024.04</div>
+            <div class="tl-ttl">⚡ 4차 반감기</div>
+            <div class="tl-txt">보상 3.125 BTC/블록. 공급 감소 가속</div>
+          </div>
+        </div>
+
+        <div class="tl-item ev-bull">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <div class="tl-year">2025</div>
+            <div class="tl-ttl">🌟 BTC $126,198 역대 최고</div>
+            <div class="tl-txt">XRP 업비트 1위. 한국 시총 87.2조원</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════
+     §6 RISK ANALYSIS
+═══════════════════════════════════════════ -->
+<section id="risk">
+  <div class="container">
+    <div class="sec-hdr">
+      <span class="sec-label">Risk Analysis Matrix</span>
+      <h2 class="sec-title">리스크 분석 매트릭스</h2>
+      <p class="sec-desc">각 자산의 위험 특성 및 포트폴리오 적합성 종합 평가</p>
+    </div>
+
+    <div class="chart-card" style="max-width:1500px;margin:0 auto 32px">
+      <div class="chart-hdr">
+        <div>
+          <div class="chart-title">⚠️ 자산별 리스크 지표 비교표</div>
+          <div class="chart-desc">변동성·최대 낙폭·샤프 비율·유동성 종합 평가</div>
+        </div>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="risk-tbl">
+          <thead>
+            <tr>
+              <th>자산</th><th>연평균 변동성</th><th>최대 하락폭</th>
+              <th>리스크 등급</th><th>주요 리스크 요인</th><th>권장 포트폴리오 비중</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong style="color:#F7931A"><i class="fab fa-bitcoin"></i> Bitcoin</strong></td>
+              <td style="font-family:'JetBrains Mono',monospace">~80%</td>
+              <td style="font-family:'JetBrains Mono',monospace;color:#EF4444">-83% (2018)</td>
+              <td><span class="rbadge r-ext">극고위험</span></td>
+              <td>규제·시장조작·기술 리스크</td>
+              <td>1–5% (공격) / 0% (보수)</td>
+            </tr>
+            <tr>
+              <td><strong style="color:#627EEA"><i class="fab fa-ethereum"></i> Ethereum</strong></td>
+              <td style="font-family:'JetBrains Mono',monospace">~90%</td>
+              <td style="font-family:'JetBrains Mono',monospace;color:#EF4444">-94% (2018)</td>
+              <td><span class="rbadge r-ext">극고위험</span></td>
+              <td>스마트 컨트랙트 버그·경쟁 체인</td>
+              <td>0.5–3% (공격)</td>
+            </tr>
+            <tr>
+              <td><strong style="color:#346AA9"><i class="fas fa-exchange-alt"></i> XRP</strong></td>
+              <td style="font-family:'JetBrains Mono',monospace">~95%</td>
+              <td style="font-family:'JetBrains Mono',monospace;color:#EF4444">-96% (2018)</td>
+              <td><span class="rbadge r-ext">극고위험</span></td>
+              <td>SEC 소송·중앙화 논란·규제</td>
+              <td>0.5–2% (투기)</td>
+            </tr>
+            <tr>
+              <td><strong style="color:#9945FF"><i class="fas fa-bolt"></i> Solana</strong></td>
+              <td style="font-family:'JetBrains Mono',monospace">~110%</td>
+              <td style="font-family:'JetBrains Mono',monospace;color:#EF4444">-97% (2022)</td>
+              <td><span class="rbadge r-ext">극고위험</span></td>
+              <td>네트워크 중단·FTX 연루 리스크</td>
+              <td>0–2% (투기)</td>
+            </tr>
+            <tr>
+              <td><strong style="color:#3B82F6"><i class="fas fa-chart-area"></i> NASDAQ</strong></td>
+              <td style="font-family:'JetBrains Mono',monospace">~20%</td>
+              <td style="font-family:'JetBrains Mono',monospace;color:#F97316">-37% (2022)</td>
+              <td><span class="rbadge r-hi">고위험</span></td>
+              <td>금리·경기침체·기업 실적</td>
+              <td>30–50% (중장기 성장)</td>
+            </tr>
+            <tr>
+              <td><strong style="color:#F5C842"><i class="fas fa-coins"></i> Gold</strong></td>
+              <td style="font-family:'JetBrains Mono',monospace">~15%</td>
+              <td style="font-family:'JetBrains Mono',monospace;color:#F5C842">-45% (1980)</td>
+              <td><span class="rbadge r-md">중위험</span></td>
+              <td>달러 강세·금리 상승</td>
+              <td>5–15% (헤지 수단)</td>
+            </tr>
+            <tr>
+              <td><strong style="color:#10B981"><i class="fas fa-university"></i> 채권 (국채)</strong></td>
+              <td style="font-family:'JetBrains Mono',monospace">~5%</td>
+              <td style="font-family:'JetBrains Mono',monospace;color:#10B981">-25% (2022)</td>
+              <td><span class="rbadge r-lo">저위험</span></td>
+              <td>금리 리스크·인플레이션</td>
+              <td>20–40% (안정형)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════
+     §7 INSIGHTS
+═══════════════════════════════════════════ -->
+<section id="insights">
+  <div class="container">
+    <div class="sec-hdr">
+      <span class="sec-label">Investment Insights</span>
+      <h2 class="sec-title">투자 인사이트 & 전략적 시사점</h2>
+      <p class="sec-desc">25년 데이터를 기반으로 도출한 핵심 투자 교훈</p>
+    </div>
+    <div class="insight-grid">
+      <div class="ins-card">
+        <div class="ins-icon" style="background:rgba(247,147,26,.15);color:#F7931A"><i class="fab fa-bitcoin"></i></div>
+        <div>
+          <div class="ins-title">비트코인 4년 사이클</div>
+          <div class="ins-text">반감기 기준 약 4년마다 강세장-약세장 사이클 반복. 2024년 4차 반감기 이후 2025년 ATH 달성. 역사적 패턴상 2026년은 조정 가능성<cite>S2F Model</cite></div>
+        </div>
+      </div>
+      <div class="ins-card">
+        <div class="ins-icon" style="background:rgba(16,185,129,.15);color:#10B981"><i class="fas fa-layer-group"></i></div>
+        <div>
+          <div class="ins-title">분산투자의 중요성</div>
+          <div class="ins-text">BTC 5% + NASDAQ 40% + 금 10% + 채권 35% + 현금 10% 포트폴리오는 순수 BTC 대비 리스크를 90% 이상 감소시키면서도 시장 상승의 상당 부분 향유 가능<cite>MPT</cite></div>
+        </div>
+      </div>
+      <div class="ins-card">
+        <div class="ins-icon" style="background:rgba(245,200,66,.15);color:#F5C842"><i class="fas fa-calendar-check"></i></div>
+        <div>
+          <div class="ins-title">DCA 적립식 투자의 우월성</div>
+          <div class="ins-text">2018–2022 크립토 윈터에도 매월 BTC 투자 시 2025년 400%+ 수익률 달성. 타이밍보다 시간이 중요하다는 원칙이 검증됨<cite>DCA Calculator</cite></div>
+        </div>
+      </div>
+      <div class="ins-card">
+        <div class="ins-icon" style="background:rgba(139,92,246,.15);color:#8B5CF6"><i class="fas fa-landmark"></i></div>
+        <div>
+          <div class="ins-title">ETF 승인의 게임체인저 효과</div>
+          <div class="ins-text">2024년 현물 ETF 승인으로 연금·헤지펀드 진입 가능. BlackRock IBIT 출시 1년 만에 $50B 돌파로 역대 가장 성공한 ETF 기록<cite>BlackRock 2025</cite></div>
+        </div>
+      </div>
+      <div class="ins-card">
+        <div class="ins-icon" style="background:rgba(52,106,169,.15);color:#346AA9"><i class="fas fa-exchange-alt"></i></div>
+        <div>
+          <div class="ins-title">XRP 한국 프리미엄 전략</div>
+          <div class="ins-text">XRP/KRW 업비트 연간 거래량 $1T+ 달성. SEC 소송 해결 이후 한국 투자자들의 XRP 선호도 급등. 한국발 가격 프리미엄 모니터링 필요<cite>Upbit 2025</cite></div>
+        </div>
+      </div>
+      <div class="ins-card">
+        <div class="ins-icon" style="background:rgba(239,68,68,.15);color:#EF4444"><i class="fas fa-exclamation-triangle"></i></div>
+        <div>
+          <div class="ins-title">규제 리스크 상시 모니터링</div>
+          <div class="ins-text">2017 중국 금지, 2022 FTX 사태, 2023 SEC 소송이 증명하는 규제 리스크. 한국 가상자산이용자보호법(2024.7 시행) 준수 필수<cite>금융위원회 2024</cite></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <p class="footer-dis">
+    <i class="fas fa-exclamation-triangle" style="color:var(--gold)"></i>
+    <strong>투자 유의사항:</strong> 본 리포트는 정보 제공 목적으로만 작성되었으며, 투자 권유 또는 재무 조언이 아닙니다.
+    암호화폐 투자는 원금 손실 위험이 있으며, 과거 수익률이 미래 수익을 보장하지 않습니다.
+    모든 투자 결정은 본인의 책임 하에 전문 금융 상담사와 상의 후 결정하시기 바랍니다.
+  </p>
+  <p class="footer-btm">© 2025 <strong>글로벌 자산 분석 리포트</strong> · CoinGecko · CoinMarketCap · TradingView · World Gold Council · 금융위원회 · 업비트</p>
+</footer>
+
+<!-- ═══════════════════════════════════════════
+     JAVASCRIPT — ECharts
+═══════════════════════════════════════════ -->
+<script>
+// ── DATA ─────────────────────────────────────────────────
+const YEARS = [2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,
+               2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,
+               2020,2021,2022,2023,2024,2025];
+
+const BTC_PRICE = {2009:.01,2010:.30,2011:4,2012:13,2013:1100,2014:320,
+  2015:430,2016:960,2017:19118,2018:3800,2019:7200,2020:27081,
+  2021:67549,2022:16500,2023:43599,2024:73000,2025:92119};
+
+const ETH_PRICE = {2015:.90,2016:11,2017:880,2018:140,2019:230,
+  2020:424,2021:4800,2022:1200,2023:1818,2024:3110,2025:3169};
+
+const NASDAQ = {2000:2470,2001:1950,2002:1335,2003:2003,2004:2175,2005:2205,
+  2006:2415,2007:2652,2008:1577,2009:2269,2010:2652,2011:2605,
+  2012:3019,2013:4176,2014:4736,2015:5007,2016:5383,2017:6903,
+  2018:6193,2019:8732,2020:12888,2021:15645,2022:10466,2023:15011,
+  2024:17500,2025:23000};
+
+const GOLD = {2000:280,2001:270,2002:310,2003:363,2004:410,2005:516,
+  2006:635,2007:833,2008:869,2009:1087,2010:1421,2011:1531,
+  2012:1675,2013:1205,2014:1201,2015:1060,2016:1152,2017:1303,
+  2018:1281,2019:1517,2020:1898,2021:1806,2022:1824,2023:2063,
+  2024:2625,2025:3300};
+
+const GOLD_RET = {2000:-5.4,2001:2.4,2002:24.8,2003:19.5,2004:5.4,2005:17.5,
+  2006:23.5,2007:31,2008:5.6,2009:24.6,2010:29.6,2011:10.1,
+  2012:7.1,2013:-28,2014:-1.8,2015:-10.4,2016:8.4,2017:13.2,
+  2018:-1.6,2019:18.3,2020:25.1,2021:-3.6,2022:-0.4,2023:13.2,
+  2024:27.2,2025:27};
+
+function btcRet(y){
+  if(!BTC_PRICE[y]||!BTC_PRICE[y-1])return null;
+  return Math.round((BTC_PRICE[y]/BTC_PRICE[y-1]-1)*100);
+}
+function ethRet(y){
+  if(!ETH_PRICE[y]||!ETH_PRICE[y-1])return null;
+  return Math.round((ETH_PRICE[y]/ETH_PRICE[y-1]-1)*100);
+}
+function nasdaqRet(y){
+  if(!NASDAQ[y]||!NASDAQ[y-1])return null;
+  return Math.round((NASDAQ[y]/NASDAQ[y-1]-1)*100);
+}
+
+// ── CHART: LINE MAIN ───────────────────────────────────────
+const c1 = echarts.init(document.getElementById('cLineMain'));
+c1.setOption({
+  backgroundColor:'transparent',
+  tooltip:{
+    trigger:'axis',backgroundColor:'#0F1623',borderColor:'#1A2D42',
+    textStyle:{color:'#F0F4FF',fontSize:11},
+    formatter(params){
+      let h=`<div style="font-weight:800;margin-bottom:8px;color:#F5C842">${params[0].name}년</div>`;
+      params.forEach(p=>{
+        if(p.value!=null){
+          const v=p.seriesName.includes('NASDAQ')?p.value.toLocaleString():
+                  p.seriesName.includes('Gold')?'$'+p.value.toLocaleString():
+                  '$'+p.value.toLocaleString();
+          h+=`<div style="display:flex;justify-content:space-between;gap:18px;margin:3px 0">
+            <span>${p.marker}${p.seriesName}</span>
+            <span style="font-weight:700;font-family:monospace">${v}</span></div>`;
+        }
+      });
+      return h;
+    }
+  },
+  legend:{data:['Bitcoin','Ethereum','NASDAQ','Gold (USD/oz)'],
+    textStyle:{color:'#8DA4BF',fontSize:11},bottom:0,itemWidth:14,itemHeight:7},
+  grid:{top:24,right:44,bottom:60,left:60,containLabel:true},
+  xAxis:{
+    type:'category',data:YEARS.map(String),
+    axisLine:{lineStyle:{color:'#1A2D42'}},
+    axisLabel:{color:'#3D5166',fontSize:10,rotate:30},
+    splitLine:{show:false}
+  },
+  yAxis:{
+    type:'log',logBase:10,
+    axisLine:{lineStyle:{color:'#1A2D42'}},
+    axisLabel:{color:'#3D5166',fontSize:10,
+      formatter:v=>v>=1000000?'$'+(v/1000000).toFixed(1)+'M':v>=1000?'$'+(v/1000).toFixed(0)+'K':'$'+v},
+    splitLine:{lineStyle:{color:'#1A2D42',type:'dashed'}}
+  },
+  series:[
+    {name:'Bitcoin',type:'line',data:YEARS.map(y=>BTC_PRICE[y]||null),
+      lineStyle:{color:'#F7931A',width:2.5},itemStyle:{color:'#F7931A'},
+      symbol:'circle',symbolSize:5,connectNulls:false,smooth:.3},
+    {name:'Ethereum',type:'line',data:YEARS.map(y=>ETH_PRICE[y]||null),
+      lineStyle:{color:'#627EEA',width:2.5},itemStyle:{color:'#627EEA'},
+      symbol:'circle',symbolSize:5,connectNulls:false,smooth:.3},
+    {name:'NASDAQ',type:'line',data:YEARS.map(y=>NASDAQ[y]||null),
+      lineStyle:{color:'#3B82F6',width:2,type:'dashed'},itemStyle:{color:'#3B82F6'},
+      symbol:'circle',symbolSize:4,smooth:.3},
+    {name:'Gold (USD/oz)',type:'line',data:YEARS.map(y=>GOLD[y]||null),
+      lineStyle:{color:'#F5C842',width:2,type:'dotted'},itemStyle:{color:'#F5C842'},
+      symbol:'circle',symbolSize:4,smooth:.3}
+  ]
+});
+
+// ── CHART: CUMULATIVE BAR ──────────────────────────────────
+const c2 = echarts.init(document.getElementById('cBarCumul'));
+c2.setOption({
+  backgroundColor:'transparent',
+  tooltip:{trigger:'axis',backgroundColor:'#0F1623',borderColor:'#1A2D42',
+    textStyle:{color:'#F0F4FF',fontSize:11}},
+  grid:{top:20,right:20,bottom:48,left:60,containLabel:true},
+  xAxis:{
+    type:'category',
+    data:['Bitcoin\n(2015기준)','Ethereum\n(2015기준)','NASDAQ\n(2015기준)','Gold\n(2015기준)','XRP\n(2017기준)','Solana\n(2021기준)'],
+    axisLabel:{color:'#3D5166',fontSize:10},
+    axisLine:{lineStyle:{color:'#1A2D42'}},splitLine:{show:false}
+  },
+  yAxis:{
+    type:'log',logBase:10,
+    axisLabel:{color:'#3D5166',fontSize:10,formatter:v=>v+'%'},
+    axisLine:{lineStyle:{color:'#1A2D42'}},
+    splitLine:{lineStyle:{color:'#1A2D42',type:'dashed'}}
+  },
+  series:[{
+    type:'bar',
+    data:[
+      {value:21332,itemStyle:{color:{type:'linear',x:0,y:0,x2:0,y2:1,colorStops:[{offset:0,color:'#F7931A'},{offset:1,color:'#C45E0C'}]}}},
+      {value:352000,itemStyle:{color:{type:'linear',x:0,y:0,x2:0,y2:1,colorStops:[{offset:0,color:'#627EEA'},{offset:1,color:'#3D55BB'}]}}},
+      {value:359,itemStyle:{color:{type:'linear',x:0,y:0,x2:0,y2:1,colorStops:[{offset:0,color:'#3B82F6'},{offset:1,color:'#1D4ED8'}]}}},
+      {value:211,itemStyle:{color:{type:'linear',x:0,y:0,x2:0,y2:1,colorStops:[{offset:0,color:'#F5C842'},{offset:1,color:'#C9A227'}]}}},
+      {value:38233,itemStyle:{color:{type:'linear',x:0,y:0,x2:0,y2:1,colorStops:[{offset:0,color:'#346AA9'},{offset:1,color:'#1D4171'}]}}},
+      {value:22005,itemStyle:{color:{type:'linear',x:0,y:0,x2:0,y2:1,colorStops:[{offset:0,color:'#9945FF'},{offset:1,color:'#6D22CC'}]}}}
+    ],
+    label:{show:true,position:'top',color:'#8DA4BF',fontSize:9,fontFamily:'JetBrains Mono',
+      formatter:p=>p.value>=1000?Math.round(p.value/100)/10+'K%':p.value+'%'},
+    barMaxWidth:50,borderRadius:[4,4,0,0]
+  }]
+});
+
+// ── CHART: DRAWDOWN ────────────────────────────────────────
+const c3 = echarts.init(document.getElementById('cDrawdown'));
+c3.setOption({
+  backgroundColor:'transparent',
+  tooltip:{trigger:'axis',backgroundColor:'#0F1623',borderColor:'#1A2D42',textStyle:{color:'#F0F4FF',fontSize:11}},
+  grid:{top:20,right:20,bottom:40,left:90},
+  xAxis:{
+    type:'value',
+    axisLabel:{color:'#3D5166',formatter:v=>v+'%'},
+    axisLine:{lineStyle:{color:'#1A2D42'}},
+    splitLine:{lineStyle:{color:'#1A2D42',type:'dashed'}},min:-100,max:0
+  },
+  yAxis:{
+    type:'category',
+    data:['Gold','NASDAQ','BNB/ADA','Bitcoin','Ethereum','XRP','Solana'],
+    axisLabel:{color:'#8DA4BF',fontSize:12,fontWeight:600},
+    axisLine:{lineStyle:{color:'#1A2D42'}}
+  },
+  series:[{
+    type:'bar',
+    data:[
+      {value:-45,itemStyle:{color:'#F5C842'}},
+      {value:-37,itemStyle:{color:'#3B82F6'}},
+      {value:-85,itemStyle:{color:'#F0B90B'}},
+      {value:-83,itemStyle:{color:'#F7931A'}},
+      {value:-94,itemStyle:{color:'#627EEA'}},
+      {value:-96,itemStyle:{color:'#346AA9'}},
+      {value:-97,itemStyle:{color:'#9945FF'}}
+    ],
+    label:{show:true,position:'insideRight',color:'#fff',fontSize:11,fontWeight:700,formatter:p=>p.value+'%'},
+    barMaxWidth:30,borderRadius:[0,4,4,0]
+  }]
+});
+
+// ── CHART: HALVING ─────────────────────────────────────────
+const halvY=['2012','2013','2014','2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025'];
+const halvP=[13,1100,320,430,960,19118,3800,7200,27081,67549,16500,43599,73000,92119];
+const c4 = echarts.init(document.getElementById('cHalving'));
+c4.setOption({
+  backgroundColor:'transparent',
+  tooltip:{trigger:'axis',backgroundColor:'#0F1623',borderColor:'#1A2D42',
+    textStyle:{color:'#F0F4FF'},formatter:p=>`${p[0].name}년 BTC: <strong>$${p[0].value.toLocaleString()}</strong>`},
+  grid:{top:30,right:30,bottom:40,left:70},
+  xAxis:{type:'category',data:halvY,axisLabel:{color:'#3D5166',fontSize:11},axisLine:{lineStyle:{color:'#1A2D42'}},splitLine:{show:false}},
+  yAxis:{type:'log',logBase:10,
+    axisLabel:{color:'#3D5166',fontSize:10,formatter:v=>v>=1000?'$'+(v/1000).toFixed(0)+'K':'$'+v},
+    axisLine:{lineStyle:{color:'#1A2D42'}},splitLine:{lineStyle:{color:'#1A2D42',type:'dashed'}}},
+  series:[{
+    type:'line',data:halvP,
+    lineStyle:{color:'#F7931A',width:3},itemStyle:{color:'#F7931A'},
+    symbol:'circle',symbolSize:7,smooth:.3,
+    areaStyle:{color:{type:'linear',x:0,y:0,x2:0,y2:1,colorStops:[{offset:0,color:'rgba(247,147,26,.25)'},{offset:1,color:'rgba(247,147,26,.02)'}]}},
+    markArea:{data:[
+      [{xAxis:'2012',itemStyle:{color:'rgba(245,200,66,.07)'}},{xAxis:'2013'}],
+      [{xAxis:'2016',itemStyle:{color:'rgba(245,200,66,.07)'}},{xAxis:'2017'}],
+      [{xAxis:'2020',itemStyle:{color:'rgba(245,200,66,.07)'}},{xAxis:'2021'}],
+      [{xAxis:'2024',itemStyle:{color:'rgba(245,200,66,.07)'}},{xAxis:'2025'}]
+    ]},
+    markLine:{silent:true,symbol:'none',
+      data:[
+        {xAxis:'2012',label:{formatter:'1차 반감기\n2012.11',color:'#F5C842',fontSize:9}},
+        {xAxis:'2016',label:{formatter:'2차 반감기\n2016.07',color:'#F5C842',fontSize:9}},
+        {xAxis:'2020',label:{formatter:'3차 반감기\n2020.05',color:'#F5C842',fontSize:9}},
+        {xAxis:'2024',label:{formatter:'4차 반감기\n2024.04',color:'#F5C842',fontSize:9}}
+      ],
+      lineStyle:{color:'rgba(245,200,66,.5)',type:'dashed',width:1.5}
+    }
+  }]
+});
+
+// ── CHART: HEATMAP ─────────────────────────────────────────
+const hmYears=[2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025];
+const hmAssets=['Bitcoin','Ethereum','NASDAQ','Gold'];
+const hmData=[];
+hmYears.forEach((y,yi)=>{
+  [btcRet(y),ethRet(y),nasdaqRet(y),GOLD_RET[y]||null].forEach((v,ai)=>{
+    if(v!==null)hmData.push([ai,yi,v]);
+  });
+});
+const c5 = echarts.init(document.getElementById('cHeatmap'));
+c5.setOption({
+  backgroundColor:'transparent',
+  tooltip:{trigger:'item',backgroundColor:'#0F1623',borderColor:'#1A2D42',textStyle:{color:'#F0F4FF'},
+    formatter:p=>{const v=p.data[2];return `<strong>${hmYears[p.data[1]]}년 ${hmAssets[p.data[0]]}</strong><br>연간 수익률: <strong style="color:${v>=0?'#10B981':'#EF4444'}">${v>=0?'+':''}${v}%</strong>`}},
+  grid:{top:20,right:100,bottom:60,left:90},
+  xAxis:{type:'category',data:hmYears.map(String),axisLabel:{color:'#3D5166',fontSize:10,rotate:30},axisLine:{lineStyle:{color:'#1A2D42'}},splitLine:{show:false}},
+  yAxis:{type:'category',data:hmAssets,axisLabel:{color:'#8DA4BF',fontSize:12,fontWeight:600},axisLine:{lineStyle:{color:'#1A2D42'}},splitLine:{show:false}},
+  visualMap:{min:-100,max:500,calculable:true,orient:'vertical',right:0,top:'center',
+    textStyle:{color:'#8DA4BF',fontSize:9},
+    inRange:{color:['#7F1D1D','#EF4444','#1A2D42','#065F46','#10B981','#A7F3D0']}},
+  series:[{type:'heatmap',data:hmData,
+    label:{show:true,fontSize:8,fontWeight:700,color:'#fff',
+      formatter:p=>{const v=p.data[2];return (v>=0?'+':'')+( Math.abs(v)>999?Math.round(v/100)+'00':v)+'%'}},
+    itemStyle:{borderColor:'#07090F',borderWidth:2,borderRadius:3},
+    emphasis:{itemStyle:{shadowBlur:10,shadowColor:'rgba(0,0,0,.5)'}}
+  }]
+});
+
+// ── CHART: TREEMAP ─────────────────────────────────────────
+const c6 = echarts.init(document.getElementById('cTreemap'));
+c6.setOption({
+  backgroundColor:'transparent',
+  tooltip:{trigger:'item',backgroundColor:'#0F1623',borderColor:'#1A2D42',textStyle:{color:'#F0F4FF'},
+    formatter:p=>`<strong>${p.name}</strong><br>시총: $${p.value}B<br>비중: ${(p.value/3800*100).toFixed(1)}%`},
+  series:[{
+    type:'treemap',
+    data:[
+      {name:'Bitcoin\n(BTC)',value:1900,itemStyle:{color:'#F7931A'}},
+      {name:'XRP\n(리플)',value:140,itemStyle:{color:'#346AA9'}},
+      {name:'Ethereum\n(ETH)',value:380,itemStyle:{color:'#627EEA'}},
+      {name:'Solana\n(SOL)',value:95,itemStyle:{color:'#9945FF'}},
+      {name:'DOGE',value:65,itemStyle:{color:'#C2A633'}},
+      {name:'BNB',value:88,itemStyle:{color:'#F0B90B'}},
+      {name:'USDT',value:130,itemStyle:{color:'#26A17B'}},
+      {name:'ADA',value:42,itemStyle:{color:'#4D80FF'}},
+      {name:'AVAX',value:35,itemStyle:{color:'#E84142'}},
+      {name:'DOT',value:28,itemStyle:{color:'#E6007A'}},
+      {name:'LINK',value:22,itemStyle:{color:'#2A5ADA'}},
+      {name:'USDC',value:55,itemStyle:{color:'#2775CA'}},
+      {name:'Others',value:820,itemStyle:{color:'#243D54'}}
+    ],
+    label:{show:true,position:'insideTopLeft',textStyle:{color:'rgba(255,255,255,.9)',fontSize:11,fontWeight:600}},
+    breadcrumb:{show:false},roam:false,
+    top:8,bottom:8,left:8,right:8,
+    itemStyle:{borderColor:'#07090F',borderWidth:3,gapWidth:3},
+    emphasis:{itemStyle:{shadowBlur:20,shadowColor:'rgba(0,0,0,.5)'}}
+  }]
+});
+
+// ── CHART: KOREA PIE ───────────────────────────────────────
+const c7 = echarts.init(document.getElementById('cKoreaPie'));
+c7.setOption({
+  backgroundColor:'transparent',
+  tooltip:{trigger:'item',backgroundColor:'#0F1623',borderColor:'#1A2D42',textStyle:{color:'#F0F4FF'},
+    formatter:p=>`<strong>${p.name}</strong><br>점유율: <strong style="color:${p.color}">${p.value}%</strong>`},
+  legend:{orient:'vertical',right:'4%',top:'center',
+    textStyle:{fontSize:11},itemWidth:14,itemHeight:10,icon:'roundRect'},
+  series:[{
+    type:'pie',radius:['38%','68%'],center:['42%','50%'],
+    data:[
+      {value:70,name:'업비트 (Upbit)',itemStyle:{color:{type:'linear',x:0,y:0,x2:1,y2:1,colorStops:[{offset:0,color:'#0054FF'},{offset:1,color:'#3378FF'}]},shadowBlur:12,shadowColor:'rgba(0,84,255,.4)'}},
+      {value:26,name:'빗썸 (Bithumb)',itemStyle:{color:{type:'linear',x:0,y:0,x2:1,y2:1,colorStops:[{offset:0,color:'#F0A500'},{offset:1,color:'#FFB829'}]},shadowBlur:12,shadowColor:'rgba(240,165,0,.4)'}},
+      {value:2,name:'코인원 (Coinone)',itemStyle:{color:'#1A5CFF'}},
+      {value:1,name:'코빗 (Korbit)',itemStyle:{color:'#00C896'}},
+      {value:1,name:'기타',itemStyle:{color:'#243D54'}}
+    ],
+    label:{show:true,color:'#F0F4FF',fontSize:11,fontWeight:600,formatter:'{b}\n{d}%'},
+    labelLine:{lineStyle:{color:'#3D5166'}},
+    emphasis:{itemStyle:{shadowBlur:24,shadowColor:'rgba(0,0,0,.6)'},scaleSize:10},
+    itemStyle:{borderColor:'#07090F',borderWidth:3}
+  }]
+});
+
+// ── CHART: KR TOP10 STACKED BAR ────────────────────────────
+const c8 = echarts.init(document.getElementById('cKrTop10Stack'));
+const krYears=['2021','2022','2023','2024','2025'];
+const top10Colors={
+  XRP:'#346AA9',BTC:'#F7931A',ETH:'#627EEA',SOL:'#9945FF',
+  DOGE:'#C2A633',ADA:'#4D80FF',AVAX:'#E84142',DOT:'#E6007A',
+  BNB:'#F0B90B',LINK:'#2A5ADA'
+};
+const top10Data={
+  XRP:   [15,8,12,18,24],
+  BTC:   [28,25,22,19,18],
+  ETH:   [20,18,16,15,14],
+  SOL:   [2,3,8,12,13],
+  DOGE:  [8,5,6,7,9],
+  ADA:   [7,6,5,5,5],
+  AVAX:  [4,4,5,5,4],
+  DOT:   [5,5,4,4,3],
+  BNB:   [6,5,5,4,3],
+  LINK:  [3,5,5,4,3],
+  // 기타가 100%를 채움
+  // 기타 제외하고 각 년도 합 = 나머지
+};
+const coins=Object.keys(top10Colors);
+c8.setOption({
+  backgroundColor:'transparent',
+  tooltip:{trigger:'axis',axisPointer:{type:'shadow'},backgroundColor:'#0F1623',borderColor:'#1A2D42',
+    textStyle:{color:'#F0F4FF',fontSize:11}},
+  legend:{data:coins,textStyle:{color:'#8DA4BF',fontSize:10},bottom:0,itemWidth:12,itemHeight:8,icon:'roundRect'},
+  grid:{top:20,right:20,bottom:60,left:44},
+  xAxis:{type:'category',data:krYears,axisLabel:{color:'#3D5166',fontSize:11},axisLine:{lineStyle:{color:'#1A2D42'}},splitLine:{show:false}},
+  yAxis:{type:'value',axisLabel:{color:'#3D5166',fontSize:10,formatter:v=>v+'%'},axisLine:{lineStyle:{color:'#1A2D42'}},splitLine:{lineStyle:{color:'#1A2D42',type:'dashed'}},max:100},
+  series:coins.map(coin=>({
+    name:coin,type:'bar',stack:'total',
+    data:top10Data[coin],
+    itemStyle:{color:top10Colors[coin],borderRadius:coin==='XRP'?[0,0,0,0]:[0,0,0,0]},
+    label:{show:true,position:'inside',fontSize:9,fontWeight:700,color:'rgba(255,255,255,.85)',
+      formatter:p=>p.value>=5?coin:''
+    }
+  }))
+});
+
+// ── CHART: KIMCHI PREMIUM ─────────────────────────────────
+const c9 = echarts.init(document.getElementById('cKimchi'));
+c9.setOption({
+  backgroundColor:'transparent',
+  tooltip:{trigger:'axis',backgroundColor:'#0F1623',borderColor:'#1A2D42',textStyle:{color:'#F0F4FF'},
+    formatter:p=>`${p[0].name}년 김치 프리미엄: <strong style="color:${p[0].value>=10?'#EF4444':'#10B981'}">${p[0].value}%</strong>`},
+  grid:{top:30,right:30,bottom:40,left:55},
+  xAxis:{type:'category',data:['2017','2018','2019','2020','2021','2022','2023','2024','2025'],
+    axisLabel:{color:'#3D5166',fontSize:11},axisLine:{lineStyle:{color:'#1A2D42'}},splitLine:{show:false}},
+  yAxis:{type:'value',axisLabel:{color:'#3D5166',fontSize:10,formatter:v=>v+'%'},
+    axisLine:{lineStyle:{color:'#1A2D42'}},splitLine:{lineStyle:{color:'#1A2D42',type:'dashed'}}},
+  visualMap:{show:false,pieces:[{lt:5,color:'#10B981'},{gte:5,lt:15,color:'#F5C842'},{gte:15,color:'#EF4444'}]},
+  series:[{
+    type:'bar',data:[40,12,5,8,22,3,2,2,2.5],
+    label:{show:true,position:'top',color:'#8DA4BF',fontSize:11,fontWeight:700,formatter:p=>p.value+'%'},
+    itemStyle:{borderRadius:[4,4,0,0]},
+    markLine:{data:[{yAxis:5,name:'정상 수준',lineStyle:{color:'#8DA4BF',type:'dashed'}}],
+      label:{color:'#8DA4BF',fontSize:9,formatter:'정상 범위'}}
+  }]
+});
+
+// ── CHART: KR EXCHANGE SHARE ──────────────────────────────
+const c10 = echarts.init(document.getElementById('cKrExch'));
+c10.setOption({
+  backgroundColor:'transparent',
+  tooltip:{trigger:'axis',axisPointer:{type:'shadow'},backgroundColor:'#0F1623',borderColor:'#1A2D42',textStyle:{color:'#F0F4FF',fontSize:11}},
+  legend:{data:['업비트','빗썸','코인원','코빗','기타'],
+    textStyle:{color:'#8DA4BF',fontSize:10},bottom:0,itemWidth:12,itemHeight:7,icon:'roundRect'},
+  grid:{top:20,right:20,bottom:50,left:44},
+  xAxis:{type:'category',data:['2018','2019','2020','2021','2022','2023','2024','2025'],
+    axisLabel:{color:'#3D5166',fontSize:11},axisLine:{lineStyle:{color:'#1A2D42'}}},
+  yAxis:{type:'value',axisLabel:{color:'#3D5166',fontSize:10,formatter:v=>v+'%'},
+    axisLine:{lineStyle:{color:'#1A2D42'}},splitLine:{lineStyle:{color:'#1A2D42',type:'dashed'}},max:100},
+  series:[
+    {name:'업비트',type:'bar',stack:'t',data:[45,52,58,62,65,67,68,70],
+      itemStyle:{color:{type:'linear',x:0,y:0,x2:0,y2:1,colorStops:[{offset:0,color:'#3378FF'},{offset:1,color:'#0054FF'}]}},
+      label:{show:true,position:'inside',fontSize:9,fontWeight:700,color:'#fff',formatter:p=>p.value>=10?p.value+'%':''}},
+    {name:'빗썸',type:'bar',stack:'t',data:[48,40,34,30,28,27,26,26],
+      itemStyle:{color:{type:'linear',x:0,y:0,x2:0,y2:1,colorStops:[{offset:0,color:'#FFB829'},{offset:1,color:'#F0A500'}]}},
+      label:{show:true,position:'inside',fontSize:9,fontWeight:700,color:'#1a1a1a',formatter:p=>p.value>=10?p.value+'%':''}},
+    {name:'코인원',type:'bar',stack:'t',data:[3,4,4,4,4,4,4,2],itemStyle:{color:'#1A5CFF'},label:{show:false}},
+    {name:'코빗',type:'bar',stack:'t',data:[2,2,2,2,1,1,1,1],itemStyle:{color:'#00C896'},label:{show:false}},
+    {name:'기타',type:'bar',stack:'t',data:[2,2,2,2,2,1,1,1],
+      itemStyle:{color:'#243D54',borderRadius:[4,4,0,0]},label:{show:false}}
+  ]
+});
+
+// ── CHART: RADAR ──────────────────────────────────────────
+const c11 = echarts.init(document.getElementById('cRadar'));
+c11.setOption({
+  backgroundColor:'transparent',
+  tooltip:{trigger:'item',backgroundColor:'#0F1623',borderColor:'#1A2D42',textStyle:{color:'#F0F4FF'}},
+  legend:{data:['Bitcoin','Ethereum','NASDAQ','Gold','XRP','Solana'],
+    textStyle:{color:'#8DA4BF',fontSize:11},bottom:0,itemWidth:12,itemHeight:7},
+  radar:{
+    center:['50%','47%'],radius:'58%',
+    indicator:[
+      {name:'수익 잠재력',max:10},{name:'유동성',max:10},
+      {name:'규제 안정성',max:10},{name:'낮은 변동성',max:10},
+      {name:'성장성',max:10}
+    ],
+    axisName:{color:'#8DA4BF',fontSize:11},
+    splitLine:{lineStyle:{color:'#1A2D42'}},
+    splitArea:{areaStyle:{color:['rgba(26,45,66,.3)','rgba(26,45,66,.1)']}},
+    axisLine:{lineStyle:{color:'#1A2D42'}}
+  },
+  series:[{
+    type:'radar',
+    data:[
+      {value:[10,8,4,2,9],name:'Bitcoin',lineStyle:{color:'#F7931A',width:2},itemStyle:{color:'#F7931A'},areaStyle:{color:'rgba(247,147,26,.12)'}},
+      {value:[9,7,3,1,10],name:'Ethereum',lineStyle:{color:'#627EEA',width:2},itemStyle:{color:'#627EEA'},areaStyle:{color:'rgba(98,126,234,.12)'}},
+      {value:[7,9,8,6,8],name:'NASDAQ',lineStyle:{color:'#3B82F6',width:2},itemStyle:{color:'#3B82F6'},areaStyle:{color:'rgba(59,130,246,.12)'}},
+      {value:[4,8,9,8,4],name:'Gold',lineStyle:{color:'#F5C842',width:2},itemStyle:{color:'#F5C842'},areaStyle:{color:'rgba(245,200,66,.12)'}},
+      {value:[8,7,3,2,8],name:'XRP',lineStyle:{color:'#346AA9',width:2},itemStyle:{color:'#346AA9'},areaStyle:{color:'rgba(52,106,169,.12)'}},
+      {value:[9,6,2,1,9],name:'Solana',lineStyle:{color:'#9945FF',width:2},itemStyle:{color:'#9945FF'},areaStyle:{color:'rgba(153,69,255,.12)'}}
+    ]
+  }]
+});
+
+// ── PERF BARS ANIMATION ───────────────────────────────────
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    document.getElementById('pb-btc').style.width='92%';
+    document.getElementById('pb-eth').style.width='100%';
+    document.getElementById('pb-nasdaq').style.width='28%';
+    document.getElementById('pb-gold').style.width='18%';
+    document.getElementById('pb-xrp').style.width='78%';
+    document.getElementById('pb-sol').style.width='82%';
+  },500);
+});
+
+// ── NAV ACTIVE ────────────────────────────────────────────
+const navLinks=document.querySelectorAll('.nav-link');
+const sections=document.querySelectorAll('section[id]');
+window.addEventListener('scroll',()=>{
+  let cur='';
+  sections.forEach(s=>{if(window.scrollY>=s.offsetTop-80)cur=s.id});
+  navLinks.forEach(l=>{l.classList.remove('active');if(l.getAttribute('href')==='#'+cur)l.classList.add('active')});
+});
+
+// ── RESIZE ────────────────────────────────────────────────
+const ALL=[c1,c2,c3,c4,c5,c6,c7,c8,c9,c10,c11];
+window.addEventListener('resize',()=>ALL.forEach(c=>c.resize()));
+</script>
+</body>
+</html>
